@@ -35,68 +35,212 @@ st.markdown(ocultar_iconos, unsafe_allow_html=True)
 # 2. FUNCIONES - REPORTE TELCEL (EXCLUSIVO MTY )
 # ============================================================
 estructura_cac = {
-    "MONTERREY 1": ["2008604 TCC MON103 COUNTRY4", "2008604 TCC MON103 EXPRESS ESFERA4", "2008604 TCC MON103 EXPRESS NUEVO SUR4", "2008604 TCC MON103 SATELITE4", "2008604 TCC MON103 VALLE ORIENTE4", "2008604 TCC MON104 CUMBRES4", "2008604 TCC MON104 SENDERO LINCOLN4", "2008604 TCC MON104 SERVICIO TECNICO Tlc Y CENTRo", "2008604 TCC MON105 CENTRIKA4", "2008604 TCC MON105 GALERIAS4", "2008604 TCC MON106 CENTRO4", "2008604 TCC MON106 EXPRESS FASHION DRIVE4", "2008604 TCC MON106 EXPRESS HUMBERTO LOBO4", "2008604 TCC MON106 EXPRESS PASEO TEC", "2008604 TCC MON106 EXPRESS VILLAS VALLE4", "2008604 TCC MON106 PUNTO VALLE4", "2008604 TCC MON106 SAN AGUSTIN4"],
-    "MONTERREY 2": ["2008604 TCC MON107 EXPOSICION4", "2008604 TCC MON107 GUADALUPE4", "2008604 TCC MON108 ANAHUAC4", "2008604 TCC MON108 EXPRESS PLAZA FIESTA ANAHUAC4", "2008604 TCC MON108 PLAZA BELLA4", "2008604 TCC MON108 SANTA CATARINA4", "2008604 TCC MON109 CITADEL4", "2008604 TCC MON109 LAS AMERICAS4", "2008604 TCC MON110 ESCOBEDO4"],
-    "MONTERREY 3": ["2008604 TCC MON111 APODACA4", "2008604 TCC MON111 MTY SUN MALL VIP4", "2008604 TCC MON112 EXPRESS MONTEMORELOS"]
+    "MONTERREY 1": [
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 13", "MTY1_MON106_MASTER CONECT_A_MONTERREY 15",
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 16", "MTY1_MON106_MASTER CONECT_A_MONTERREY 19",
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 112", "MTY1_MON104_MASTER CONECT_A_MONTERREY 14",
+        "MTY1_MON104_MASTER CONECT_A_MONTERREY 110", "MTY1_MON104_MASTER CONECT_A_MONTERREY 111",
+        "MTY1_MON105_MASTER CONECT_A_MONTERREY 11", "MTY1_MON105_MASTER CONECT_A_MONTERREY 17",
+        "MTY1_MON105_MASTER CONECT_A_MONTERREY 12", "MTY3_MON106_MASTER CONECT_A_MONTERREY 33",
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 113", "2008604 TCC MON106 EXPRESS PASEO TEC",
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 114", "MTY1_MON106_MASTER CONECT_A_MONTERREY 115",
+        "MTY1_MON106_MASTER CONECT_A_MONTERREY 18"
+    ],
+    "MONTERREY 2": [
+        "MTY2_MON109_MASTER CONECT_A_MONTERREY 24", "MTY2_MON109_MASTER CONECT_A_MONTERREY 25",
+        "MTY2_MON108_MASTER CONECT_A_MONTERREY 21", "MTY2_MON108_MASTER CONECT_A_MONTERREY 29",
+        "MTY2_MON108_MASTER CONECT_A_MONTERREY 27", "MTY2_MON108_MASTER CONECT_A_MONTERREY 28",
+        "MTY2_MON109_MASTER CONECT_A_MONTERREY 22", "MTY2_MON109_MASTER CONECT_A_MONTERREY 26",
+        "MTY2_MON110_MASTER CONECT_A_MONTERREY 23"
+    ],
+    "MONTERREY 3": [
+        "MTY3_MON111_MASTER CONECT_A_MONTERREY 31", "MTY3_MON111_MASTER CONECT_A_MONTERREY 32",
+        "2008604 TCC MON112 EXPRESS MONTEMORELOS"
+    ]
+}
+
+estructura_cope_mty = {
+    "MONTERREY 1": ["CT COLON (MTY)", "CT GONZALITOS", "CT LINCOLN", "CT REVOLUCION", "CT SAN PEDRO [NL]"],
+    "MONTERREY 2": ["CT LA SILLA", "CT PUENTES", "CT SANTA CATARINA", "CT SANTA FE [MTY]", "CT UNIVERSIDAD (NL)"],
+    "MONTERREY 3": ["CT APODACA", "CT CADEREYTA", "CT GENERAL ESCOBEDO (BRISAS)", "CT LINARES", "CT MONTEMORELOS"]
 }
 
 catalogo_asesores_mty = {
-    "2008604 TCC MON103 COUNTRY4": 22, "2008604 TCC MON103 EXPRESS ESFERA4": 10, "2008604 TCC MON103 EXPRESS NUEVO SUR4": 7, "2008604 TCC MON103 SATELITE4": 14, "2008604 TCC MON103 VALLE ORIENTE4": 14, "2008604 TCC MON104 CUMBRES4": 29, "2008604 TCC MON104 SENDERO LINCOLN4": 30, "2008604 TCC MON104 SERVICIO TECNICO Tlc Y CENTRo": 19, "2008604 TCC MON105 CENTRIKA4": 15, "2008604 TCC MON105 GALERIAS4": 25, "2008604 TCC MON106 CENTRO4": 24, "2008604 TCC MON106 EXPRESS FASHION DRIVE4": 6, "2008604 TCC MON106 EXPRESS HUMBERTO LOBO4": 13, "2008604 TCC MON106 EXPRESS PASEO TEC": 7, "2008604 TCC MON106 EXPRESS VILLAS VALLE4": 4, "2008604 TCC MON106 PUNTO VALLE4": 11, "2008604 TCC MON106 SAN AGUSTIN4": 18,
-    "2008604 TCC MON107 EXPOSICION4": 20, "2008604 TCC MON107 GUADALUPE4": 28, "2008604 TCC MON108 ANAHUAC4": 20, "2008604 TCC MON108 EXPRESS PLAZA FIESTA ANAHUAC4": 8, "2008604 TCC MON108 PLAZA BELLA4": 27, "2008604 TCC MON108 SANTA CATARINA4": 23, "2008604 TCC MON109 CITADEL4": 25, "2008604 TCC MON109 LAS AMERICAS4": 20, "2008604 TCC MON110 ESCOBEDO4": 20,
-    "2008604 TCC MON111 APODACA4": 26, "2008604 TCC MON111 MTY SUN MALL VIP4": 20, "2008604 TCC MON112 EXPRESS MONTEMORELOS": 7
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 13": 22, "MTY1_MON106_MASTER CONECT_A_MONTERREY 15": 10,
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 16": 7, "MTY1_MON106_MASTER CONECT_A_MONTERREY 19": 14,
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 112": 14, "MTY1_MON104_MASTER CONECT_A_MONTERREY 14": 29,
+    "MTY1_MON104_MASTER CONECT_A_MONTERREY 110": 30, "MTY1_MON104_MASTER CONECT_A_MONTERREY 111": 19,
+    "MTY1_MON105_MASTER CONECT_A_MONTERREY 11": 15, "MTY1_MON105_MASTER CONECT_A_MONTERREY 17": 25,
+    "MTY1_MON105_MASTER CONECT_A_MONTERREY 12": 24, "MTY3_MON106_MASTER CONECT_A_MONTERREY 33": 6,
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 113": 13, "2008604 TCC MON106 EXPRESS PASEO TEC": 7,
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 114": 4, "MTY1_MON106_MASTER CONECT_A_MONTERREY 115": 11,
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 18": 18,
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 24": 20, "MTY2_MON109_MASTER CONECT_A_MONTERREY 25": 28,
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 21": 20, "MTY2_MON108_MASTER CONECT_A_MONTERREY 29": 8,
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 27": 25, "MTY2_MON108_MASTER CONECT_A_MONTERREY 28": 22,
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 22": 25, "MTY2_MON109_MASTER CONECT_A_MONTERREY 26": 20,
+    "MTY2_MON110_MASTER CONECT_A_MONTERREY 23": 20,
+    "MTY3_MON111_MASTER CONECT_A_MONTERREY 31": 26, "MTY3_MON111_MASTER CONECT_A_MONTERREY 32": 20,
+    "2008604 TCC MON112 EXPRESS MONTEMORELOS": 8
 }
 
 nombres_simples_mty = {
-    "2008604 TCC MON103 COUNTRY4": "COUNTRY",
-    "2008604 TCC MON103 EXPRESS ESFERA4": "EXPRESS ESFERA",
-    "2008604 TCC MON103 EXPRESS NUEVO SUR4": "EXPRESS NUEVO SUR",
-    "2008604 TCC MON103 SATELITE4": "SATELITE",
-    "2008604 TCC MON103 VALLE ORIENTE4": "VALLE ORIENTE",
-    "2008604 TCC MON104 CUMBRES4": "CUMBRES",
-    "2008604 TCC MON104 SENDERO LINCOLN4": "SENDERO LINCOLN",
-    "2008604 TCC MON104 SERVICIO TECNICO Tlc Y CENTRo": "SERVICIO TECNICO Tlc Y CENTRo",
-    "2008604 TCC MON105 CENTRIKA4": "CENTRIKA",
-    "2008604 TCC MON105 GALERIAS4": "GALERIAS",
-    "2008604 TCC MON106 CENTRO4": "CENTRO",
-    "2008604 TCC MON106 EXPRESS FASHION DRIVE4": "EXPRESS FASHION DRIVE",
-    "2008604 TCC MON106 EXPRESS HUMBERTO LOBO4": "EXPRESS HUMBERTO LOBO",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 13": "COUNTRY",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 15": "EXPRESS ESFERA",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 16": "EXPRESS NUEVO SUR",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 19": "SATELITE",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 112": "VALLE ORIENTE",
+    "MTY1_MON104_MASTER CONECT_A_MONTERREY 14": "CUMBRES",
+    "MTY1_MON104_MASTER CONECT_A_MONTERREY 110": "SENDERO LINCOLN",
+    "MTY1_MON104_MASTER CONECT_A_MONTERREY 111": "AZTLAN SERVICIO TECNICO TLC Y CENTRO",
+    "MTY1_MON105_MASTER CONECT_A_MONTERREY 11": "CENTRIKA",
+    "MTY1_MON105_MASTER CONECT_A_MONTERREY 17": "GALERIAS",
+    "MTY1_MON105_MASTER CONECT_A_MONTERREY 12": "CENTRO",
+    "MTY3_MON106_MASTER CONECT_A_MONTERREY 33": "EXPRESS FASHION DRIVE",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 113": "EXPRESS HUMBERTO LOBO",
     "2008604 TCC MON106 EXPRESS PASEO TEC": "EXPRESS PASEO TEC",
-    "2008604 TCC MON106 EXPRESS VILLAS VALLE4": "EXPRESS VILLAS VALLE",
-    "2008604 TCC MON106 PUNTO VALLE4": "PUNTO VALLE",
-    "2008604 TCC MON106 SAN AGUSTIN4": "SAN AGUSTIN",
-    "2008604 TCC MON107 EXPOSICION4": "EXPOSICION",
-    "2008604 TCC MON107 GUADALUPE4": "GUADALUPE",
-    "2008604 TCC MON108 ANAHUAC4": "ANAHUAC",
-    "2008604 TCC MON108 EXPRESS PLAZA FIESTA ANAHUAC4": "EXPRESS PLAZA FIESTA ANAHUAC",
-    "2008604 TCC MON108 PLAZA BELLA4": "PLAZA BELLA",
-    "2008604 TCC MON108 SANTA CATARINA4": "SANTA CATARINA",
-    "2008604 TCC MON109 CITADEL4": "CITADEL",
-    "2008604 TCC MON109 LAS AMERICAS4": "LAS AMERICAS",
-    "2008604 TCC MON110 ESCOBEDO4": "ESCOBEDO",
-    "2008604 TCC MON111 APODACA4": "APODACA",
-    "2008604 TCC MON111 MTY SUN MALL VIP4": "SUN MALL VIP",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 114": "EXPRESS VILLAS VALLE",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 115": "PUNTO VALLE",
+    "MTY1_MON106_MASTER CONECT_A_MONTERREY 18": "SAN AGUSTIN",
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 24": "EXPOSICION",
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 25": "GUADALUPE",
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 21": "ANAHUAC",
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 29": "EXPRESS PLAZA FIESTA ANAHUAC",
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 27": "PLAZA BELLA",
+    "MTY2_MON108_MASTER CONECT_A_MONTERREY 28": "SANTA CATARINA",
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 22": "CITADEL",
+    "MTY2_MON109_MASTER CONECT_A_MONTERREY 26": "LAS AMERICAS",
+    "MTY2_MON110_MASTER CONECT_A_MONTERREY 23": "ESCOBEDO",
+    "MTY3_MON111_MASTER CONECT_A_MONTERREY 31": "APODACA",
+    "MTY3_MON111_MASTER CONECT_A_MONTERREY 32": "SUN MALL VIP",
     "2008604 TCC MON112 EXPRESS MONTEMORELOS": "MONTEMORELOS"
 }
 
+def _parsear_periodo_telcel(valor):
+    if pd.isna(valor):
+        return None
+    if isinstance(valor, (datetime.datetime, pd.Timestamp)):
+        return (int(valor.year), int(valor.month))
+    texto = str(valor).strip().lower()
+    meses_es = {
+        'ene': 1, 'feb': 2, 'mar': 3, 'abr': 4, 'may': 5, 'jun': 6,
+        'jul': 7, 'ago': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dic': 12,
+        'jan': 1, 'apr': 4, 'aug': 8, 'dec': 12
+    }
+    for sep in ['-', '/', ' ']:
+        if sep in texto:
+            partes = [p.strip() for p in texto.split(sep) if p.strip()]
+            if len(partes) >= 2:
+                mes_str = partes[0][:3]
+                anio_str = partes[1]
+                if mes_str in meses_es and anio_str.isdigit():
+                    anio = int(anio_str)
+                    if anio < 100:
+                        anio += 2000
+                    return (anio, meses_es[mes_str])
+    return None
+
+@st.cache_data(ttl=600, show_spinner=False)
+def cargar_historico_asesores_telcel():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    rutas_posibles = [
+        os.path.join(base_dir, "Nuevo Directorio Telcel.xlsx"),
+        os.path.join(base_dir, "reportetcel", "Nuevo Directorio Telcel.xlsx"),
+        "Nuevo Directorio Telcel.xlsx",
+        "reportetcel/Nuevo Directorio Telcel.xlsx"
+    ]
+    ruta_encontrada = next((r for r in rutas_posibles if os.path.exists(r)), None)
+    if not ruta_encontrada:
+        return None
+    try:
+        raw = pd.read_excel(ruta_encontrada, sheet_name="Asesores", header=None)
+        fila_periodos = raw.iloc[0].ffill()
+        fila_subheaders = raw.iloc[1].astype(str).str.strip().str.upper()
+
+        col_estrategia = None
+        for idx, val in enumerate(fila_subheaders):
+            if val == "NOM_ESTRATEGIA":
+                col_estrategia = idx
+                break
+        if col_estrategia is None:
+            col_estrategia = 1
+
+        mapa_columnas = {}
+        for col_idx in range(col_estrategia + 1, raw.shape[1]):
+            periodo = _parsear_periodo_telcel(fila_periodos.iloc[col_idx])
+            tipo_col = fila_subheaders.iloc[col_idx]
+            if periodo and tipo_col in ("ASESORES", "META"):
+                mapa_columnas.setdefault(periodo, {})[tipo_col] = col_idx
+
+        historico = {}
+        for row_idx in range(2, raw.shape[0]):
+            nom_est = raw.iloc[row_idx, col_estrategia]
+            if pd.isna(nom_est) or str(nom_est).strip() == "":
+                continue
+            nom_est = str(nom_est).strip()
+            historico[nom_est] = {}
+
+            for periodo in sorted(mapa_columnas.keys()):
+                cols = mapa_columnas[periodo]
+                val_asesores = raw.iloc[row_idx, cols['ASESORES']] if 'ASESORES' in cols else None
+                val_meta = raw.iloc[row_idx, cols['META']] if 'META' in cols else None
+
+                asesores_num = pd.to_numeric(val_asesores, errors='coerce')
+                meta_num = pd.to_numeric(val_meta, errors='coerce')
+
+                if pd.notna(asesores_num) or pd.notna(meta_num):
+                    historico[nom_est][periodo] = {
+                        "asesores": int(asesores_num) if pd.notna(asesores_num) else 0,
+                        "meta": int(meta_num) if pd.notna(meta_num) else 0
+                    }
+        return historico
+    except Exception as e:
+        st.warning(f"⚠️ Error al leer la hoja 'Asesores' de {ruta_encontrada}: {e}")
+        return None
+
+def obtener_asesores_y_meta_telcel(cac, anio, mes, historico_excel, catalogo_respaldo):
+    if historico_excel and cac in historico_excel and historico_excel[cac]:
+        periodos_cac = historico_excel[cac]
+        objetivo = (anio, mes)
+        if objetivo in periodos_cac:
+            dato = periodos_cac[objetivo]
+            return dato["asesores"], dato["meta"]
+        anteriores = [p for p in periodos_cac.keys() if p <= objetivo]
+        if anteriores:
+            ultimo_valido = max(anteriores)
+            dato = periodos_cac[ultimo_valido]
+            return dato["asesores"], dato["meta"]
+        primer_valido = min(periodos_cac.keys())
+        dato = periodos_cac[primer_valido]
+        return dato["asesores"], dato["meta"]
+
+    asesores = catalogo_respaldo.get(cac, 0)
+    return asesores, asesores * 2
+
 def colorear_semaforo(val):
-    if isinstance(val, str): return ''
-    if val >= 0.80: color = '#28a745'
-    elif val >= 0.50: color = '#ffc107'
-    else: color = '#dc3545'
+    if isinstance(val, str):
+        return ''
+    if val >= 80.0:
+        color = '#28a745'
+    elif val >= 50.0:
+        color = '#ffc107'
+    else:
+        color = '#dc3545'
     return f'color: {color}; font-weight: bold;'
 
 def generar_boton_descarga_telcel(df, nombre_archivo, btn_key):
+    df_export = df.copy()
     try:
-        df_export = df.copy()
-        if 'Avance' in df_export.columns:
-            df_export['Avance'] = pd.to_numeric(df_export['Avance'], errors='coerce').fillna(0)
-            df_export['Avance'] = df_export['Avance'].apply(lambda x: f"{x:.0%}")
-            
+        for col in ['Avance', 'Efectividad']:
+            if col in df_export.columns:
+                df_export[col] = pd.to_numeric(df_export[col], errors='coerce').fillna(0)
+                df_export[col] = df_export[col].apply(lambda x: f"{x:.0f}%")
+
         output = io.BytesIO()
         with pd.ExcelWriter(output, engine='openpyxl') as writer:
             df_export.to_excel(writer, index=False, sheet_name='Resultados')
         excel_data = output.getvalue()
-        
+
         st.download_button(
             label=f"📥 Descargar {nombre_archivo}.xlsx",
             data=excel_data,
@@ -104,7 +248,7 @@ def generar_boton_descarga_telcel(df, nombre_archivo, btn_key):
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             key=btn_key
         )
-    except Exception as e:
+    except Exception:
         csv_data = df_export.to_csv(index=False).encode('utf-8')
         st.download_button(
             label=f"📥 Descargar {nombre_archivo} (CSV)",
@@ -116,7 +260,8 @@ def generar_boton_descarga_telcel(df, nombre_archivo, btn_key):
 
 def cargar_datos_telcel(archivo):
     df_temp = pd.read_excel(archivo, sheet_name="Detalle1", header=2)
-    if 'NOM_ESTRATEGIA' in df_temp.columns: return df_temp
+    if 'NOM_ESTRATEGIA' in df_temp.columns:
+        return df_temp
     return pd.read_excel(archivo, sheet_name="Detalle1")
 
 @st.cache_data(ttl=600)
@@ -127,23 +272,25 @@ def obtener_archivo_clarodrive_telcel():
         respuesta = requests.get(url_descarga, timeout=15)
         if respuesta.status_code == 200:
             with zipfile.ZipFile(io.BytesIO(respuesta.content)) as archivo_zip:
-                excel_infos = [info for info in archivo_zip.infolist() if info.filename.endswith('.xlsx') and not info.filename.startswith('~')]
+                excel_infos = [
+                    info for info in archivo_zip.infolist()
+                    if info.filename.endswith('.xlsx') and not os.path.basename(info.filename).startswith('~')
+                ]
                 if excel_infos:
                     excel_reciente = max(excel_infos, key=lambda x: x.date_time)
                     archivo_bytes = io.BytesIO(archivo_zip.read(excel_reciente.filename))
-                    
-                    fecha_tupla = excel_reciente.date_time 
+
+                    fecha_tupla = excel_reciente.date_time
                     fecha_utc = datetime.datetime(
                         year=fecha_tupla[0], month=fecha_tupla[1], day=fecha_tupla[2],
                         hour=fecha_tupla[3], minute=fecha_tupla[4], second=fecha_tupla[5]
                     )
                     fecha_mexico = fecha_utc - datetime.timedelta(hours=6)
                     fecha_str = fecha_mexico.strftime('%d/%m/%Y %H:%M:%S')
-                    return archivo_bytes.getvalue(), excel_reciente.filename, fecha_str
+                    return archivo_bytes.getvalue(), os.path.basename(excel_reciente.filename), fecha_str
     except Exception:
         pass
     return None, None, None
-
 
 # ============================================================
 # 3. CREACIÓN DEL MENÚ SUPERIOR
@@ -766,27 +913,20 @@ def mostrar_reporte_telcel():
     col1, col2 = st.columns([2, 1])
 
     with col1:
-
         if bytes_automatico:
-
             archivo_automatico = io.BytesIO(bytes_automatico)
-
             st.success(
                 f"☁️ **Base de datos (Claro Drive):** {nombre_corto}  \n"
                 f"⏱️ **Actualizado:** {fecha_actualizacion}"
             )
-
             archivo_a_procesar_telcel = archivo_automatico
-
         else:
-
             st.warning(
                 "⚠️ No se pudo conectar con Claro Drive "
                 "o la carpeta está vacía."
             )
 
     with col2:
-
         usar_manual = st.checkbox(
             "Subir archivo manualmente",
             value=False if bytes_automatico else True,
@@ -794,7 +934,6 @@ def mostrar_reporte_telcel():
         )
 
     if usar_manual:
-
         archivo_a_procesar_telcel = st.file_uploader(
             "Arrastra aquí tu archivo de Excel (Telcel)",
             type=["xlsx", "xls"],
@@ -816,17 +955,10 @@ def mostrar_reporte_telcel():
     # ============================================================
 
     try:
-
-        df_telcel = cargar_datos_telcel(
-            archivo_a_procesar_telcel
-        )
-
+        df_telcel = cargar_datos_telcel(archivo_a_procesar_telcel)
+        historico_asesores = cargar_historico_asesores_telcel()
     except Exception as e:
-
-        st.error(
-            f"❌ Error al leer el archivo de Telcel: {e}"
-        )
-
+        st.error(f"❌ Error al leer el archivo de Telcel: {e}")
         return
 
     # ============================================================
@@ -835,129 +967,326 @@ def mostrar_reporte_telcel():
 
     df_telcel.columns = df_telcel.columns.str.strip()
 
-    if "NOM_ESTRATEGIA" not in df_telcel.columns:
-
-        st.error(
-            "❌ La columna 'NOM_ESTRATEGIA' "
-            "no existe en el archivo."
+    if "NOM_ESTRATEGIA" in df_telcel.columns:
+        df_telcel["NOM_ESTRATEGIA"] = (
+            df_telcel["NOM_ESTRATEGIA"].astype(str).str.strip()
         )
 
-        return
-
-    df_telcel["NOM_ESTRATEGIA"] = (
-        df_telcel["NOM_ESTRATEGIA"]
-        .astype(str)
-        .str.strip()
-    )
+    if "FECHA_POSTEO" in df_telcel.columns:
+        df_telcel["FECHA_POSTEO"] = pd.to_datetime(
+            df_telcel["FECHA_POSTEO"], errors="coerce"
+        )
 
     # ============================================================
     # FILTROS LATERALES
     # ============================================================
 
     st.sidebar.divider()
-
     st.sidebar.header("🎛️ Filtros Telcel")
 
-    # ============================================================
-    # FILTRO DE MES
-    # ============================================================
-
-    if "MES_CAPTURA" in df_telcel.columns:
-
-        df_telcel["MES_CAPTURA"] = pd.to_datetime(
-            df_telcel["MES_CAPTURA"],
-            errors="coerce"
+    if historico_asesores is None:
+        st.sidebar.warning(
+            "⚠️ No se encontró 'Nuevo Directorio Telcel.xlsx' en el repositorio. Usando plantilla de respaldo."
         )
 
-        meses_disponibles = sorted(
-            df_telcel["MES_CAPTURA"]
-            .dt.month
-            .dropna()
-            .unique()
-            .astype(int)
-            .tolist()
-        )
+    tipo_vista = st.sidebar.selectbox(
+        "👁️ Selecciona la Vista:",
+        options=["CACs", "COPEs"],
+        index=0,
+        key="telcel_tipo_vista",
+        help="Elige si deseas ver el reporte por CACs o agrupado por COPEs (CT)."
+    )
 
-        mes_actual = datetime.datetime.now().month
-
-        if mes_actual in meses_disponibles:
-
-            default_index = meses_disponibles.index(
-                mes_actual
-            )
-
-        else:
-
-            default_index = (
-                len(meses_disponibles) - 1
-                if meses_disponibles
-                else 0
-            )
-
-        if meses_disponibles:
-
-            mes_seleccionado = st.sidebar.selectbox(
-                "📅 Mes de Captura:",
-                meses_disponibles,
-                index=default_index,
-                key="telcel_mes"
-            )
-
-            df_filtrado_t = df_telcel[
-                df_telcel["MES_CAPTURA"].dt.month
-                == mes_seleccionado
-            ].copy()
-
-        else:
-
-            df_filtrado_t = df_telcel.copy()
-
-    else:
-
-        df_filtrado_t = df_telcel.copy()
-
-    # ============================================================
-    # FILTRO DE ÁREAS
-    # ============================================================
-
-    areas_telcel = [
-        "MONTERREY 1",
-        "MONTERREY 2",
-        "MONTERREY 3"
-    ]
-
+    areas_telcel = ["MONTERREY 1", "MONTERREY 2", "MONTERREY 3"]
     areas_seleccionadas = st.sidebar.multiselect(
         "🏢 Áreas a visualizar:",
         options=areas_telcel,
-
-        # POR DEFECTO:
         default=["MONTERREY 2"],
-
         key="telcel_areas"
     )
 
-    # ============================================================
-    # VALIDACIÓN
-    # ============================================================
-
     if not areas_seleccionadas:
-
-        st.warning(
-            "⚠️ Selecciona al menos un área."
-        )
-
+        st.warning("⚠️ Selecciona al menos un área.")
         return
 
     # ============================================================
-    # INFORMACIÓN DEL FILTRO
+    # FILTRO DE FECHAS (FECHA_CAPTURA O MES_CAPTURA)
     # ============================================================
 
+    fecha_hoy = datetime.datetime.now()
+    anio_seleccionado = fecha_hoy.year
+    mes_seleccionado = fecha_hoy.month
+
+    if "FECHA_CAPTURA" in df_telcel.columns:
+        df_telcel["FECHA_CAPTURA"] = pd.to_datetime(
+            df_telcel["FECHA_CAPTURA"], errors="coerce"
+        )
+        anios_disponibles = sorted(
+            df_telcel["FECHA_CAPTURA"].dt.year.dropna().unique().astype(int).tolist(),
+            reverse=True
+        )
+
+        if anios_disponibles:
+            anio_pred = fecha_hoy.year if fecha_hoy.year in anios_disponibles else anios_disponibles[0]
+            anio_seleccionado = st.sidebar.selectbox(
+                "📆 Año de Captura:",
+                options=anios_disponibles,
+                index=anios_disponibles.index(anio_pred),
+                key="telcel_anio"
+            )
+
+            df_temp_anio = df_telcel[df_telcel["FECHA_CAPTURA"].dt.year == anio_seleccionado]
+            meses_disponibles = sorted(
+                df_temp_anio["FECHA_CAPTURA"].dt.month.dropna().unique().astype(int).tolist(),
+                reverse=True
+            )
+
+            if meses_disponibles:
+                mes_pred = (
+                    fecha_hoy.month
+                    if (anio_seleccionado == fecha_hoy.year and fecha_hoy.month in meses_disponibles)
+                    else meses_disponibles[0]
+                )
+                mes_seleccionado = st.sidebar.selectbox(
+                    "📅 Mes de Captura:",
+                    options=meses_disponibles,
+                    index=meses_disponibles.index(mes_pred),
+                    key="telcel_mes"
+                )
+                df_filtrado_t = df_telcel[
+                    (df_telcel["FECHA_CAPTURA"].dt.year == anio_seleccionado) &
+                    (df_telcel["FECHA_CAPTURA"].dt.month == mes_seleccionado)
+                ].copy()
+            else:
+                st.warning(f"No hay meses disponibles para el año {anio_seleccionado}.")
+                df_filtrado_t = df_telcel.copy()
+        else:
+            st.warning("No se encontraron fechas válidas en FECHA_CAPTURA.")
+            df_filtrado_t = df_telcel.copy()
+
+    elif "MES_CAPTURA" in df_telcel.columns:
+        df_telcel["MES_CAPTURA"] = pd.to_datetime(
+            df_telcel["MES_CAPTURA"], errors="coerce"
+        )
+        meses_disponibles = sorted(
+            df_telcel["MES_CAPTURA"].dt.month.dropna().unique().astype(int).tolist(),
+            reverse=True
+        )
+        if meses_disponibles:
+            mes_pred = fecha_hoy.month if fecha_hoy.month in meses_disponibles else meses_disponibles[0]
+            mes_seleccionado = st.sidebar.selectbox(
+                "📅 Mes de Captura:",
+                options=meses_disponibles,
+                index=meses_disponibles.index(mes_pred),
+                key="telcel_mes_num"
+            )
+            df_filtrado_t = df_telcel[
+                df_telcel["MES_CAPTURA"].dt.month == mes_seleccionado
+            ].copy()
+        else:
+            df_filtrado_t = df_telcel.copy()
+    else:
+        st.error("No se encontró 'FECHA_CAPTURA' ni 'MES_CAPTURA'. Verifica el archivo.")
+        df_filtrado_t = df_telcel.copy()
+
     st.caption(
-        "Filtros activos → "
-        f"Mes: {mes_seleccionado if 'mes_seleccionado' in locals() else 'Todos'} | "
-        f"Áreas: {', '.join(areas_seleccionadas)}"
+        f"Filtros activos → Vista: **{tipo_vista}** | "
+        f"Periodo: **{mes_seleccionado:02d}/{anio_seleccionado}** | "
+        f"Áreas: **{', '.join(areas_seleccionadas)}**"
     )
 
+    # ============================================================
+    # VISTA 1: CACs
+    # ============================================================
+    if tipo_vista == "CACs":
+        if "NOM_ESTRATEGIA" not in df_filtrado_t.columns:
+            st.error("❌ La columna 'NOM_ESTRATEGIA' no existe en el archivo.")
+            return
+
+        resumen_cacs = (
+            df_filtrado_t.groupby("NOM_ESTRATEGIA")
+            .size()
+            .reset_index(name="Avance Mes")
+        )
+
+        ranking_areas = []
+
+        for area in areas_seleccionadas:
+            cacs_area = estructura_cac.get(area, [])
+            if not cacs_area:
+                st.warning(f"⚠️ No hay CAC configurados para {area}.")
+                continue
+
+            datos_area = []
+            total_avance = total_asesores = total_meta = total_instaladas = 0
+
+            for cac in cacs_area:
+                avance_fila = resumen_cacs[resumen_cacs["NOM_ESTRATEGIA"] == cac]
+                avance = int(avance_fila["Avance Mes"].iloc[0]) if not avance_fila.empty else 0
+
+                asesores, meta = obtener_asesores_y_meta_telcel(
+                    cac,
+                    anio_seleccionado,
+                    mes_seleccionado,
+                    historico_asesores,
+                    catalogo_asesores_mty
+                )
+                porcentaje = (avance / meta * 100) if meta > 0 else 0
+
+                df_cac = df_filtrado_t[df_filtrado_t["NOM_ESTRATEGIA"] == cac]
+                instaladas = 0
+                if "FECHA_POSTEO" in df_cac.columns:
+                    instaladas = len(df_cac[
+                        (df_cac["FECHA_POSTEO"].dt.year == anio_seleccionado) &
+                        (df_cac["FECHA_POSTEO"].dt.month == mes_seleccionado)
+                    ])
+
+                efectividad = (instaladas / avance * 100) if avance > 0 else 0
+
+                datos_area.append({
+                    "Area/CAC": nombres_simples_mty.get(cac, cac),
+                    "Avance Mes": avance,
+                    "Asesores": asesores,
+                    "Meta": meta,
+                    "Avance": porcentaje,
+                    "Instaladas": instaladas,
+                    "Efectividad": efectividad
+                })
+
+                total_avance += avance
+                total_asesores += asesores
+                total_meta += meta
+                total_instaladas += instaladas
+
+            total_porcentaje = (total_avance / total_meta * 100) if total_meta > 0 else 0
+            total_efectividad = (total_instaladas / total_avance * 100) if total_avance > 0 else 0
+
+            ranking_areas.append({"Área": area, "Cumplimiento %": total_porcentaje})
+
+            datos_area.insert(0, {
+                "Area/CAC": f"[-] {area} (TOTAL)",
+                "Avance Mes": total_avance,
+                "Asesores": total_asesores,
+                "Meta": total_meta,
+                "Avance": total_porcentaje,
+                "Instaladas": total_instaladas,
+                "Efectividad": total_efectividad
+            })
+
+            df_area_final = pd.DataFrame(datos_area)
+
+            st.markdown("---")
+            st.subheader(f"📊 {area}")
+
+            altura_tabla = (len(df_area_final) + 1) * 35 + 3
+            st.dataframe(
+                df_area_final.style.map(colorear_semaforo, subset=["Avance"]),
+                width="content",
+                hide_index=True,
+                height=altura_tabla,
+                column_config={
+                    "Avance": st.column_config.ProgressColumn("Avance", format="%.0f%%", min_value=0, max_value=100),
+                    "Efectividad": st.column_config.ProgressColumn("Efectividad", format="%.0f%%", min_value=0, max_value=100)
+                }
+            )
+
+            df_detalle_area = df_filtrado_t[df_filtrado_t["NOM_ESTRATEGIA"].isin(cacs_area)].copy()
+            generar_boton_descarga_telcel(
+                df_detalle_area,
+                f"Detalle_{area.replace(' ', '_')}",
+                f"btn_descarga_{area.replace(' ', '_').lower()}"
+            )
+
+        if len(ranking_areas) > 1:
+            st.divider()
+            st.subheader("📊 Ranking de Cumplimiento")
+            st.bar_chart(
+                pd.DataFrame(ranking_areas)
+                .sort_values(by="Cumplimiento %", ascending=False)
+                .set_index("Área")["Cumplimiento %"]
+            )
+
+    # ============================================================
+    # VISTA 2: COPEs (FILTRADA POR SUBCANAL CAC)
+    # ============================================================
+    elif tipo_vista == "COPEs":
+        if "CT" not in df_filtrado_t.columns:
+            st.error("❌ La columna 'CT' no se encontró en la base de datos.")
+            return
+
+        if "TELCEL_SUBCANAL" in df_filtrado_t.columns:
+            df_copes_filtrado = df_filtrado_t[
+                df_filtrado_t["TELCEL_SUBCANAL"].astype(str).str.strip().str.upper() == "CAC"
+            ].copy()
+        else:
+            st.warning("⚠️ No se encontró la columna 'TELCEL_SUBCANAL' para filtrar. Se mostrarán todos los subcanales.")
+            df_copes_filtrado = df_filtrado_t.copy()
+
+        resumen_copes = df_copes_filtrado.groupby("CT").size().reset_index(name="Venta Mes")
+
+        for area in areas_seleccionadas:
+            copes = estructura_cope_mty.get(area, [])
+            st.markdown("---")
+            st.subheader(f"🏢 {area} — COPEs (Subcanal CAC)")
+
+            datos_cope_area = []
+            total_venta_area = 0
+            total_instaladas_area = 0
+
+            for ct in copes:
+                venta_fila = resumen_copes[resumen_copes["CT"] == ct]
+                venta = int(venta_fila["Venta Mes"].iloc[0]) if not venta_fila.empty else 0
+
+                df_ct = df_copes_filtrado[df_copes_filtrado["CT"] == ct]
+                instaladas = 0
+                if "FECHA_POSTEO" in df_ct.columns:
+                    instaladas = len(df_ct[
+                        (df_ct["FECHA_POSTEO"].dt.year == anio_seleccionado) &
+                        (df_ct["FECHA_POSTEO"].dt.month == mes_seleccionado)
+                    ])
+
+                efectividad = (instaladas / venta * 100) if venta > 0 else 0
+                datos_cope_area.append({
+                    "Etiquetas de fila": ct,
+                    "Venta Mes": venta,
+                    "Instaladas": instaladas,
+                    "Efectividad": efectividad
+                })
+
+                total_venta_area += venta
+                total_instaladas_area += instaladas
+
+            if datos_cope_area:
+                total_efectividad_area = (total_instaladas_area / total_venta_area * 100) if total_venta_area > 0 else 0
+                df_copes_area = pd.DataFrame(datos_cope_area)
+
+                fila_total = pd.DataFrame([{
+                    "Etiquetas de fila": "Total general",
+                    "Venta Mes": total_venta_area,
+                    "Instaladas": total_instaladas_area,
+                    "Efectividad": total_efectividad_area
+                }])
+                df_copes_area = pd.concat([df_copes_area, fila_total], ignore_index=True)
+
+                altura_tabla = (len(df_copes_area) + 1) * 35 + 3
+                st.dataframe(
+                    df_copes_area.style.map(colorear_semaforo, subset=["Efectividad"]),
+                    width="content",
+                    hide_index=True,
+                    height=altura_tabla,
+                    column_config={
+                        "Efectividad": st.column_config.ProgressColumn("Efectividad", format="%.0f%%", min_value=0, max_value=100)
+                    }
+                )
+
+                df_detalle_cope_area = df_copes_filtrado[df_copes_filtrado["CT"].isin(copes)].copy()
+                generar_boton_descarga_telcel(
+                    df_detalle_cope_area,
+                    f"Detalle_COPE_{area.replace(' ', '_')}",
+                    f"btn_descarga_cope_{area.replace(' ', '_').lower()}"
+                )
+            else:
+                st.info(f"No hay registros de COPEs (CAC) para {area}.")
     # ============================================================
     # FUNCIÓN PARA GENERAR TABLA DE CADA ÁREA
     # ============================================================
